@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+// CORS
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit(0);
+
+require_once __DIR__ . '/servicios/ensamblador.php';
+
+$metodo = $_SERVER['REQUEST_METHOD'];
+$ruta = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$body = json_decode(file_get_contents('php://input'), true) ?? [];
+
+// Enrutador básico
+if (preg_match('/^\/api\/proyecto\/(\d+)$/', $ruta, $matches)) {
+    // Rutas con ID: GET, PUT, PATCH, DELETE
+    $ctrlProyecto->manejar($metodo, (int)$matches[1], $body);
+} elseif ($ruta === '/api/proyecto') {
+    // Rutas sin ID: GET, POST
+    $ctrlProyecto->manejar($metodo, null, $body);
+} else {
+    http_response_code(404);
+    echo json_encode(['error' => 'Ruta no encontrada']);
+}
