@@ -28,3 +28,10 @@ try {
 $repoProyecto = new RepositorioProyectoMariaDB($pdo);
 $servProyecto = new ServicioProyecto($repoProyecto);
 $ctrlProyecto = new ControladorProyecto($servProyecto);
+
+
+require_once __DIR__ . '/../repositorios/RepositorioProductoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorProducto.php';
+
+$repoProducto = new RepositorioProductoMariaDB($pdo);
+$ctrlProducto = new ControladorProducto($repoProducto);

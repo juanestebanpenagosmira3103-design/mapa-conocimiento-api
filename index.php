@@ -20,7 +20,20 @@ if (preg_match('/^\/api\/proyecto\/(\d+)$/', $ruta, $matches)) {
 } elseif ($ruta === '/api/proyecto') {
     // Rutas sin ID: GET, POST
     $ctrlProyecto->manejar($metodo, null, $body);
-} else {
+}
+elseif ($ruta === '/api/producto') {
+    $ctrlProducto->manejar($metodo, $body);
+} 
+elseif ($ruta === '/api/tipo_producto') {
+    if ($metodo === 'GET') {
+        $tipos = $repoProducto->listarTipos();
+        echo json_encode(['tabla' => 'tipo_producto', 'total' => count($tipos), 'datos' => $tipos]);
+    } else {
+        http_response_code(405);
+        echo json_encode(['error' => 'Método no permitido']);
+    }
+} 
+else {
     http_response_code(404);
     echo json_encode(['error' => 'Ruta no encontrada']);
 }
