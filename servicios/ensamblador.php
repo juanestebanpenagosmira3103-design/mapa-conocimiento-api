@@ -35,3 +35,10 @@ require_once __DIR__ . '/../controladores/ControladorProducto.php';
 
 $repoProducto = new RepositorioProductoMariaDB($pdo);
 $ctrlProducto = new ControladorProducto($repoProducto);
+
+
+require_once __DIR__ . '/../repositorios/RepositorioUsuarioMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorLogin.php';
+
+$repoUsuario = new RepositorioUsuarioMariaDB($pdo);
+$ctrlLogin = new ControladorLogin($repoUsuario);

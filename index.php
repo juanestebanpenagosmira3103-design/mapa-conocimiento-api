@@ -7,6 +7,9 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit(0);
 
+// REQUERIMOS EL MIDDLEWARE DE SEGURIDAD (NUEVA LÍNEA)
+require_once __DIR__ . '/seguridad/middleware.php'; 
+
 require_once __DIR__ . '/servicios/ensamblador.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
@@ -22,6 +25,11 @@ if (preg_match('/^\/api\/proyecto\/(\d+)$/', $ruta, $matches)) {
     $ctrlProyecto->manejar($metodo, null, $body);
 }
 elseif ($ruta === '/api/producto') {
+    // ESTA ES LA PROTECCIÓN QUE FALTABA
+    if ($metodo === 'POST') {
+        $usuario = verificarAutenticacion();
+        verificarRol('admin', $usuario);
+    }
     $ctrlProducto->manejar($metodo, $body);
 } 
 elseif ($ruta === '/api/tipo_producto') {
@@ -33,6 +41,9 @@ elseif ($ruta === '/api/tipo_producto') {
         echo json_encode(['error' => 'Método no permitido']);
     }
 } 
+elseif ($ruta === '/api/login' && $metodo === 'POST') {
+    $ctrlLogin->manejar($body);
+}
 else {
     http_response_code(404);
     echo json_encode(['error' => 'Ruta no encontrada']);
