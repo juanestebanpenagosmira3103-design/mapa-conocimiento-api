@@ -31,4 +31,17 @@ class RepositorioProductoMariaDB {
             throw $e;
         }
     }
+        public function actualizar(int $id, string $titulo, int $proyecto_id, int $tipo_producto_id): int {
+        $stmt = $this->pdo->prepare("CALL sp_actualizar_producto(?, ?, ?, ?)");
+        $stmt->execute([$id, $titulo, $proyecto_id, $tipo_producto_id]);
+        $stmt->closeCursor();
+        return $stmt->rowCount();
+    }
+
+    public function eliminar(int $id): int {
+        $stmt = $this->pdo->prepare("CALL sp_eliminar_producto(?)");
+        $stmt->execute([$id]);
+        $stmt->closeCursor();
+        return $stmt->rowCount();
+    }
 }

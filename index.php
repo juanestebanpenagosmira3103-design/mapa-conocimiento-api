@@ -7,30 +7,31 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit(0);
 
-// REQUERIMOS EL MIDDLEWARE DE SEGURIDAD (NUEVA LÍNEA)
 require_once __DIR__ . '/seguridad/middleware.php'; 
-
 require_once __DIR__ . '/servicios/ensamblador.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
 $ruta = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $body = json_decode(file_get_contents('php://input'), true) ?? [];
 
-// Enrutador básico
+// Enrutador
 if (preg_match('/^\/api\/proyecto\/(\d+)$/', $ruta, $matches)) {
-    // Rutas con ID: GET, PUT, PATCH, DELETE
     $ctrlProyecto->manejar($metodo, (int)$matches[1], $body);
 } elseif ($ruta === '/api/proyecto') {
-    // Rutas sin ID: GET, POST
     $ctrlProyecto->manejar($metodo, null, $body);
-}
-elseif ($ruta === '/api/producto') {
-    // ESTA ES LA PROTECCIÓN QUE FALTABA
+} 
+elseif (preg_match('/^\/api\/producto\/(\d+)$/', $ruta, $matches)) {
+    // Rutas con ID (PUT, DELETE) - Solo admin
+    $usuario = verificarAutenticacion();
+    verificarRol('admin', $usuario);
+    $ctrlProducto->manejar($metodo, (int)$matches[1], $body);
+} elseif ($ruta === '/api/producto') {
+    // Rutas sin ID (GET, POST)
     if ($metodo === 'POST') {
         $usuario = verificarAutenticacion();
         verificarRol('admin', $usuario);
     }
-    $ctrlProducto->manejar($metodo, $body);
+    $ctrlProducto->manejar($metodo, null, $body);
 } 
 elseif ($ruta === '/api/tipo_producto') {
     if ($metodo === 'GET') {
