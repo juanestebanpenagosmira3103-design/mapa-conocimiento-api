@@ -5,18 +5,24 @@ require_once __DIR__ . '/../modelos/Proyecto.php';
 require_once __DIR__ . '/../excepciones/NoEncontradoExcepcion.php';
 
 interface IRepositorioProyecto {
-    public function listar(): array;
+    public function listar(string $buscar = ''): array;
     public function obtenerPorId(int $id): ?Proyecto;
     public function crear(array $datos): int;
     public function actualizar(int $id, array $datos): void;
-    public function eliminar(int $id): void; // Borrado lógico
+    public function eliminar(int $id): void;
 }
 
 class RepositorioProyectoMariaDB implements IRepositorioProyecto {
     public function __construct(private PDO $pdo) {}
 
-    public function listar(): array {
-        $stmt = $this->pdo->query("SELECT * FROM proyecto WHERE activo = TRUE");
+        public function listar(string $buscar = ''): array {
+        if ($buscar !== '') {
+            // Agregamos la búsqueda por ID (CAST(id AS CHAR) permite buscar el número como texto)
+            $stmt = $this->pdo->prepare("SELECT * FROM proyecto WHERE activo = TRUE AND (titulo LIKE ? COLLATE utf8mb4_unicode_ci OR CAST(id AS CHAR) LIKE ? COLLATE utf8mb4_unicode_ci)");
+            $stmt->execute(['%' . $buscar . '%', '%' . $buscar . '%']);
+        } else {
+            $stmt = $this->pdo->query("SELECT * FROM proyecto WHERE activo = TRUE");
+        }
         $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return array_map(fn($f) => $this->armar($f), $filas);
     }
@@ -39,7 +45,6 @@ class RepositorioProyectoMariaDB implements IRepositorioProyecto {
     }
 
     public function actualizar(int $id, array $datos): void {
-        // Construcción dinámica para PATCH (solo actualiza lo que llega)
         $asignaciones = [];
         foreach (array_keys($datos) as $columna) {
             $asignaciones[] = "$columna = :$columna";
@@ -54,7 +59,6 @@ class RepositorioProyectoMariaDB implements IRepositorioProyecto {
     }
 
     public function eliminar(int $id): void {
-        // Borrado lógico
         $stmt = $this->pdo->prepare("UPDATE proyecto SET activo = FALSE WHERE id = ?");
         $stmt->execute([$id]);
     }

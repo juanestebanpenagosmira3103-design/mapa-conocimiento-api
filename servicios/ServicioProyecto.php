@@ -14,8 +14,8 @@ interface IServicioProyecto {
 class ServicioProyecto implements IServicioProyecto {
     public function __construct(private IRepositorioProyecto $repositorio) {}
 
-    public function listar(): array {
-        return array_map(fn($p) => $p->toArray(), $this->repositorio->listar());
+    public function listar(string $buscar = ''): array {
+        return array_map(fn($p) => $p->toArray(), $this->repositorio->listar($buscar));
     }
 
     public function obtenerPorId(int $id): Proyecto {

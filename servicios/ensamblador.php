@@ -4,11 +4,30 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/cargar_env.php';
 cargarEnv(__DIR__ . '/../.env');
 
+// 1. Proyectos
 require_once __DIR__ . '/../repositorios/RepositorioProyectoMariaDB.php';
 require_once __DIR__ . '/../servicios/ServicioProyecto.php';
 require_once __DIR__ . '/../controladores/ControladorProyecto.php';
 
-// Configuración de la conexión PDO
+// 2. Productos
+require_once __DIR__ . '/../repositorios/RepositorioProductoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorProducto.php';
+
+// 3. Login
+require_once __DIR__ . '/../repositorios/RepositorioUsuarioMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorLogin.php';
+
+// 4. Líneas de Investigación
+require_once __DIR__ . '/../repositorios/RepositorioLineaInvestigacionMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioLineaInvestigacion.php';
+require_once __DIR__ . '/../controladores/ControladorLineaInvestigacion.php';
+
+// 5. Áreas de Conocimiento (NUEVO)
+require_once __DIR__ . '/../repositorios/RepositorioAreaConocimientoMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioAreaConocimiento.php';
+require_once __DIR__ . '/../controladores/ControladorAreaConocimiento.php';
+
+// Conexión PDO
 $dsn = getenv('DB_DSN') ?: 'mysql:host=localhost;dbname=mapa_conocimiento';
 $usuario = getenv('DB_USUARIO') ?: 'root';
 $clave = getenv('DB_CLAVE') ?: '';
@@ -24,21 +43,68 @@ try {
     exit;
 }
 
-// Cableado de las capas
+// Cableado (Instanciación)
 $repoProyecto = new RepositorioProyectoMariaDB($pdo);
 $servProyecto = new ServicioProyecto($repoProyecto);
 $ctrlProyecto = new ControladorProyecto($servProyecto);
 
-
-require_once __DIR__ . '/../repositorios/RepositorioProductoMariaDB.php';
-require_once __DIR__ . '/../controladores/ControladorProducto.php';
-
 $repoProducto = new RepositorioProductoMariaDB($pdo);
 $ctrlProducto = new ControladorProducto($repoProducto);
 
-
-require_once __DIR__ . '/../repositorios/RepositorioUsuarioMariaDB.php';
-require_once __DIR__ . '/../controladores/ControladorLogin.php';
-
 $repoUsuario = new RepositorioUsuarioMariaDB($pdo);
 $ctrlLogin = new ControladorLogin($repoUsuario);
+
+$repoLinea = new RepositorioLineaInvestigacionMariaDB($pdo);
+$servLinea = new ServicioLineaInvestigacion($repoLinea);
+$ctrlLinea = new ControladorLineaInvestigacion($servLinea);
+
+// AQUÍ SE CREA $ctrlArea
+$repoArea = new RepositorioAreaConocimientoMariaDB($pdo);
+$servArea = new ServicioAreaConocimiento($repoArea);
+$ctrlArea = new ControladorAreaConocimiento($servArea);
+
+require_once __DIR__ . '/../repositorios/RepositorioObjetivoDesarrolloSostenibleMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioObjetivoDesarrolloSostenible.php';
+require_once __DIR__ . '/../controladores/ControladorObjetivoDesarrolloSostenible.php';
+
+$repoOds = new RepositorioObjetivoDesarrolloSostenibleMariaDB($pdo);
+$servOds = new ServicioObjetivoDesarrolloSostenible($repoOds);
+$ctrlOds = new ControladorObjetivoDesarrolloSostenible($servOds);
+
+require_once __DIR__ . '/../repositorios/RepositorioAreaAplicacionMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioAreaAplicacion.php';
+require_once __DIR__ . '/../controladores/ControladorAreaAplicacion.php';
+
+$repoAreaAplicacion = new RepositorioAreaAplicacionMariaDB($pdo);
+$servAreaAplicacion = new ServicioAreaAplicacion($repoAreaAplicacion);
+$ctrlAreaAplicacion = new ControladorAreaAplicacion($servAreaAplicacion);
+
+require_once __DIR__ . '/../repositorios/RepositorioTerminoClaveMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioTerminoClave.php';
+require_once __DIR__ . '/../controladores/ControladorTerminoClave.php';
+
+$repoTermino = new RepositorioTerminoClaveMariaDB($pdo);
+$servTermino = new ServicioTerminoClave($repoTermino);
+$ctrlTermino = new ControladorTerminoClave($servTermino);
+
+require_once __DIR__ . '/../repositorios/RepositorioAliadoMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioAliado.php';
+require_once __DIR__ . '/../controladores/ControladorAliado.php';
+
+$repoAliado = new RepositorioAliadoMariaDB($pdo);
+$servAliado = new ServicioAliado($repoAliado);
+$ctrlAliado = new ControladorAliado($servAliado);
+
+require_once __DIR__ . '/../repositorios/RepositorioDocenteMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioDocente.php';
+require_once __DIR__ . '/../controladores/ControladorDocente.php';
+
+$repoDocente = new RepositorioDocenteMariaDB($pdo);
+$servDocente = new ServicioDocente($repoDocente);
+$ctrlDocente = new ControladorDocente($servDocente);
+
+require_once __DIR__ . '/../repositorios/RepositorioAliadoProyectoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorAliadoProyecto.php';
+
+$repoAliadoProyecto = new RepositorioAliadoProyectoMariaDB($pdo);
+$ctrlAliadoProyecto = new ControladorAliadoProyecto($repoAliadoProyecto);

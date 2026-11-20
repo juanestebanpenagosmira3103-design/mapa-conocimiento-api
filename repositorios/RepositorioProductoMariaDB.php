@@ -4,14 +4,19 @@ declare(strict_types=1);
 class RepositorioProductoMariaDB {
     public function __construct(private PDO $pdo) {}
 
-    public function listar(): array {
-        $stmt = $this->pdo->query("CALL sp_listar_producto()");
-        $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $stmt->closeCursor(); // Vital para evitar error 2014 en la siguiente consulta
-        return $filas;
+        public function listar(string $buscar = ''): array {
+        try {
+            $stmt = $this->pdo->prepare("CALL sp_listar_producto(?)");
+            $stmt->execute([$buscar]);
+            $filas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $stmt->closeCursor(); 
+            return $filas;
+        } catch (PDOException $e) {
+            throw new Exception("Error en la BD: " . $e->getMessage());
+        }
     }
 
-        public function listarTipos(): array {
+    public function listarTipos(): array {
         $stmt = $this->pdo->query("SELECT * FROM tipo_producto WHERE activo = 1");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -24,14 +29,14 @@ class RepositorioProductoMariaDB {
             $stmt->closeCursor();
             return (int)$resultado['id'];
         } catch (PDOException $e) {
-            // ATRAPAMOS EL ERROR DE INTEGRIDAD REFERENCIAL (Error 1452)
             if (($e->errorInfo[1] ?? 0) === 1452) {
                 throw new InvalidArgumentException("El proyecto o el tipo de producto no existen.");
             }
             throw $e;
         }
     }
-        public function actualizar(int $id, string $titulo, int $proyecto_id, int $tipo_producto_id): int {
+
+    public function actualizar(int $id, string $titulo, int $proyecto_id, int $tipo_producto_id): int {
         $stmt = $this->pdo->prepare("CALL sp_actualizar_producto(?, ?, ?, ?)");
         $stmt->execute([$id, $titulo, $proyecto_id, $tipo_producto_id]);
         $stmt->closeCursor();

@@ -21,12 +21,10 @@ if (preg_match('/^\/api\/proyecto\/(\d+)$/', $ruta, $matches)) {
     $ctrlProyecto->manejar($metodo, null, $body);
 } 
 elseif (preg_match('/^\/api\/producto\/(\d+)$/', $ruta, $matches)) {
-    // Rutas con ID (PUT, DELETE) - Solo admin
     $usuario = verificarAutenticacion();
     verificarRol('admin', $usuario);
     $ctrlProducto->manejar($metodo, (int)$matches[1], $body);
 } elseif ($ruta === '/api/producto') {
-    // Rutas sin ID (GET, POST)
     if ($metodo === 'POST') {
         $usuario = verificarAutenticacion();
         verificarRol('admin', $usuario);
@@ -44,6 +42,32 @@ elseif ($ruta === '/api/tipo_producto') {
 } 
 elseif ($ruta === '/api/login' && $metodo === 'POST') {
     $ctrlLogin->manejar($body);
+}
+elseif (preg_match('/^\/api\/linea_investigacion\/(\d+)$/', $ruta, $matches)) {
+    $ctrlLinea->manejar($metodo, (int)$matches[1], $body);
+} elseif ($ruta === '/api/linea_investigacion') {
+    $ctrlLinea->manejar($metodo, null, $body);
+} 
+elseif ($ruta === '/api/area_conocimiento') {
+    $ctrlArea->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/objetivo_desarrollo_sostenible') {
+    $ctrlOds->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/area_aplicacion') {
+    $ctrlAreaAplicacion->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/termino_clave') {
+    $ctrlTermino->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/aliado') {
+    $ctrlAliado->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/docente') {
+    $ctrlDocente->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/aliado_proyecto') {
+    $ctrlAliadoProyecto->manejar($metodo, $body);
 }
 else {
     http_response_code(404);

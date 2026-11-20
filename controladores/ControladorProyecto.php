@@ -11,12 +11,23 @@ class ControladorProyecto {
         try {
             switch ($metodo) {
                 case 'GET':
-                    if ($id) echo json_encode($this->servicio->obtenerPorId($id)->toArray());
-                    else echo json_encode(['tabla' => 'proyecto', 'total' => count($this->servicio->listar()), 'datos' => $this->servicio->listar()]);
+                    if ($id) {
+                        echo json_encode($this->servicio->obtenerPorId($id)->toArray());
+                    } else {
+                        // CAPTURAMOS EL TÉRMINO DE BÚSQUEDA
+                        $buscar = $_GET['buscar'] ?? '';
+                        $proyectos = $this->servicio->listar($buscar);
+                        
+                        echo json_encode([
+                            'tabla' => 'proyecto', 
+                            'total' => count($proyectos), 
+                            'datos' => $proyectos
+                        ]);
+                    }
                     break;
 
                 case 'POST':
-                    $this->validar($body, true); // true = todos obligatorios
+                    $this->validar($body, true);
                     $nuevoId = $this->servicio->crear($body);
                     http_response_code(201);
                     echo json_encode(['estado' => 201, 'mensaje' => 'Proyecto creado.', 'id' => $nuevoId]);
@@ -25,7 +36,7 @@ class ControladorProyecto {
                 case 'PUT':
                 case 'PATCH':
                     if (!$id) throw new Exception("Falta el ID");
-                    $this->validar($body, $metodo === 'PUT'); // PUT exige todo, PATCH no
+                    $this->validar($body, $metodo === 'PUT');
                     $this->servicio->actualizar($id, $body);
                     echo json_encode(['estado' => 200, 'mensaje' => 'Proyecto actualizado.']);
                     break;
@@ -51,7 +62,6 @@ class ControladorProyecto {
     private function validar(array $datos, bool $todosObligatorios): void {
         $campos = ['titulo', 'resumen', 'presupuesto', 'tipo_financiacion', 'tipo_fondos', 'fecha_inicio'];
         foreach ($campos as $campo) {
-            // Usamos array_key_exists para distinguir un null explícito de un campo ausente
             if ($todosObligatorios && !array_key_exists($campo, $datos)) {
                 throw new InvalidArgumentException("El campo $campo es obligatorio.");
             }
