@@ -108,3 +108,61 @@ require_once __DIR__ . '/../controladores/ControladorAliadoProyecto.php';
 
 $repoAliadoProyecto = new RepositorioAliadoProyectoMariaDB($pdo);
 $ctrlAliadoProyecto = new ControladorAliadoProyecto($repoAliadoProyecto);
+
+require_once __DIR__ . '/../repositorios/RepositorioOdsProyectoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorOdsProyecto.php';
+
+$repoOdsProyecto = new RepositorioOdsProyectoMariaDB($pdo);
+$ctrlOdsProyecto = new ControladorOdsProyecto($repoOdsProyecto);
+
+require_once __DIR__ . '/../repositorios/RepositorioAcProyectoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorAcProyecto.php';
+
+$repoAcProyecto = new RepositorioAcProyectoMariaDB($pdo);
+$ctrlAcProyecto = new ControladorAcProyecto($repoAcProyecto);
+
+require_once __DIR__ . '/../repositorios/RepositorioAaProyectoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorAaProyecto.php';
+
+$repoAaProyecto = new RepositorioAaProyectoMariaDB($pdo);
+$ctrlAaProyecto = new ControladorAaProyecto($repoAaProyecto);
+
+require_once __DIR__ . '/../repositorios/RepositorioProyectoLineaMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorProyectoLinea.php';
+
+$repoProyectoLinea = new RepositorioProyectoLineaMariaDB($pdo);
+$ctrlProyectoLinea = new ControladorProyectoLinea($repoProyectoLinea);
+
+require_once __DIR__ . '/../repositorios/RepositorioPalabrasClaveMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorPalabrasClave.php';
+
+$repoPalabrasClave = new RepositorioPalabrasClaveMariaDB($pdo);
+$ctrlPalabrasClave = new ControladorPalabrasClave($repoPalabrasClave);
+
+require_once __DIR__ . '/../repositorios/RepositorioDesarrollaMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorDesarrolla.php';
+
+$repoDesarrolla = new RepositorioDesarrollaMariaDB($pdo);
+$ctrlDesarrolla = new ControladorDesarrolla($repoDesarrolla);
+
+require_once __DIR__ . '/../repositorios/RepositorioDocenteProductoMariaDB.php';
+require_once __DIR__ . '/../controladores/ControladorDocenteProducto.php';
+
+$repoDocenteProducto = new RepositorioDocenteProductoMariaDB($pdo);
+$ctrlDocenteProducto = new ControladorDocenteProducto($repoDocenteProducto);
+
+require_once __DIR__ . '/../repositorios/RepositorioRolMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioRol.php';
+require_once __DIR__ . '/../controladores/ControladorRol.php';
+
+$repoRol = new RepositorioRolMariaDB($pdo);
+$servRol = new ServicioRol($repoRol);
+$ctrlRol = new ControladorRol($servRol);
+
+require_once __DIR__ . '/../repositorios/RepositorioUsuarioAdminMariaDB.php';
+require_once __DIR__ . '/../servicios/ServicioUsuarioAdmin.php';
+require_once __DIR__ . '/../controladores/ControladorUsuarioAdmin.php';
+
+$repoUsuarioAdmin = new RepositorioUsuarioAdminMariaDB($pdo);
+$servUsuarioAdmin = new ServicioUsuarioAdmin($repoUsuarioAdmin);
+$ctrlUsuarioAdmin = new ControladorUsuarioAdmin($servUsuarioAdmin);

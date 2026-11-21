@@ -69,6 +69,35 @@ elseif ($ruta === '/api/docente') {
 elseif ($ruta === '/api/aliado_proyecto') {
     $ctrlAliadoProyecto->manejar($metodo, $body);
 }
+elseif ($ruta === '/api/ods_proyecto') {
+    $ctrlOdsProyecto->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/ac_proyecto') {
+    $ctrlAcProyecto->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/aa_proyecto') {
+    $ctrlAaProyecto->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/proyecto_linea') {
+    $ctrlProyectoLinea->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/palabras_clave') {
+    $ctrlPalabrasClave->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/desarrolla') {
+    $ctrlDesarrolla->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/docente_producto') {
+    $ctrlDocenteProducto->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/rol') {
+    $ctrlRol->manejar($metodo, $body);
+}
+elseif ($ruta === '/api/usuario') {
+    $usuario = verificarAutenticacion();
+    verificarRol('admin', $usuario); // Solo admin puede gestionar usuarios
+    $ctrlUsuarioAdmin->manejar($metodo, $body);
+}
 else {
     http_response_code(404);
     echo json_encode(['error' => 'Ruta no encontrada']);
